@@ -77,11 +77,15 @@ body {
   --font-interface-theme: 'IBM Plex Mono', 'Source Code Pro', Menlo, Consolas, monospace;
   --font-monospace-theme: 'IBM Plex Mono', 'Source Code Pro', Menlo, Consolas, monospace;
 
+  /* One master radius drives the chrome (inputs, modals, panels); content
+     blocks — code, callouts, tables, tags — stay hard-square by design.
+     Exposed through Style Settings as "Panel corner radius". */
+  --mn-radius: 2px;
   --radius-s: 0px;
-  --radius-m: 2px;
-  --radius-l: 2px;
-  --input-radius: 2px;
-  --modal-radius: 2px;
+  --radius-m: var(--mn-radius);
+  --radius-l: var(--mn-radius);
+  --input-radius: var(--mn-radius);
+  --modal-radius: var(--mn-radius);
   --code-radius: 0;
 
   --line-height-normal: 1.7;
@@ -294,7 +298,7 @@ button.mod-cta {
 
 /* Inputs — square; focused state takes an ink hairline */
 input[type="text"], input[type="search"], textarea, .search-input-container input {
-  border-radius: 2px;
+  border-radius: var(--mn-radius);
   border: 1px solid var(--background-modifier-border);
 }
 input:focus, textarea:focus, .search-input-container input:focus {
@@ -304,7 +308,7 @@ input:focus, textarea:focus, .search-input-container input:focus {
 
 /* Modals + prompts + menus + popovers — borderless, flat */
 .modal, .prompt, .menu, .suggestion-container, .tooltip {
-  border-radius: 2px;
+  border-radius: var(--mn-radius);
   border: none;
   box-shadow: none;
 }
@@ -341,7 +345,7 @@ input:focus, textarea:focus, .search-input-container input:focus {
 
 /* Graph — controls panel squared (node colours come from --graph-* vars) */
 .graph-controls {
-  border-radius: 2px;
+  border-radius: var(--mn-radius);
   border: 1px solid var(--background-modifier-border);
 }
 
@@ -446,3 +450,125 @@ input:focus, textarea:focus, .search-input-container input:focus {
 .markdown-embed { border-left: 1px solid var(--background-modifier-border); }
 .markdown-rendered img,
 .internal-embed.image-embed img { border-radius: 0; }
+
+/* ============================================================
+   9. STYLE SETTINGS — UI controls for the Style Settings plugin
+   (https://github.com/mgmeyers/obsidian-style-settings)
+   Each id maps to the CSS variable it overrides; defaults mirror the
+   values set in the foundation above, so an untouched install is
+   identical to the theme as shipped.
+   ============================================================ */
+
+/* @settings
+
+name: Manuscript
+id: manuscript
+settings:
+    -
+        id: manuscript-colours
+        title: Colours
+        description: A warm monochrome palette. Keep tones neutral to preserve the no-colour design.
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: background-primary
+        title: Paper (editor background)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#EAE8E3'
+        default-dark: '#1B1A17'
+    -
+        id: background-secondary
+        title: Chrome (sidebars, tab bar, status bar)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#E2DFD9'
+        default-dark: '#151412'
+    -
+        id: text-normal
+        title: Ink (body text)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#23211C'
+        default-dark: '#D8D4CB'
+    -
+        id: text-muted
+        title: Muted ink (secondary text, labels)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#6E6B64'
+        default-dark: '#8C887E'
+    -
+        id: background-modifier-border
+        title: Hairline rules (borders, dividers)
+        type: variable-themed-color
+        format: hex
+        opacity: false
+        default-light: '#D2CFC7'
+        default-dark: '#32302B'
+    -
+        id: manuscript-typography
+        title: Typography
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: line-height-normal
+        title: Line height
+        description: Leading for body text.
+        type: variable-number-slider
+        default: 1.7
+        min: 1.2
+        max: 2.2
+        step: 0.05
+    -
+        id: p-spacing
+        title: Paragraph spacing
+        description: Space between paragraphs.
+        type: variable-number-slider
+        default: 1.15
+        min: 0.4
+        max: 2.4
+        step: 0.05
+        format: rem
+    -
+        id: h1-size
+        title: Heading 1 size
+        type: variable-number-slider
+        default: 2.4
+        min: 1.6
+        max: 3.6
+        step: 0.1
+        format: em
+    -
+        id: h2-size
+        title: Heading 2 size
+        type: variable-number-slider
+        default: 1.8
+        min: 1.3
+        max: 2.8
+        step: 0.1
+        format: em
+    -
+        id: manuscript-shape
+        title: Shape
+        type: heading
+        level: 1
+        collapsed: true
+    -
+        id: mn-radius
+        title: Panel corner radius
+        description: Rounding for inputs, modals, menus and panels. Content blocks (code, callouts, tables) stay square by design.
+        type: variable-number-slider
+        default: 2
+        min: 0
+        max: 12
+        step: 1
+        format: px
+
+*/
